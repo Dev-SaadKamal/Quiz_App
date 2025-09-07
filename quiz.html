@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class=" flex justify-center items-center pt-8">
+    <div class="mx-20 leading-10 bg-white flex justify-center flex-col w-full px-32">
+
+        <h1 class="text-3xl font-bold mt-14 mb-2">Question<span id="currentquestionno"></span>/<span id="totalquestionno"></span></h1>
+    <hr>
+    <h1 id="QuestionTimer" class=" text-xl font-normal my-1 text-right"></h1>
+        <h3 id="displayQuestion" class="text-2xl bg-blue-100 px-5 py-1 rounded-md shadow-sm my-5"></h3>
+        <div id="displayOptions" class="grid grid-cols-2 "></div>
+        
+    </div>
+    <script src="quiz.js"></script>
+</body>
+</html>

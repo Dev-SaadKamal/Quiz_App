@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Result</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white font-sans">
+
+  <div class="bg-gray-900 rounded-2xl shadow-xl p-10 max-w-md w-full text-center">
+    <h1 class="text-3xl font-bold mb-6">🎉 Quiz Completed!</h1>
+    
+    <p id="score" class="text-2xl font-semibold mb-4"></p>
+    <p id="percentage" class="text-xl mb-4"></p>
+    <p id="status" class="text-lg font-medium"></p>
+
+    <button onclick="restartQuiz()" 
+      class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-xl shadow-md transition">
+      Restart Quiz
+    </button>
+  </div>
+
+  <script>
+    // localStorage se values nikaalo
+    let score = localStorage.getItem("quizResult");
+    let max = localStorage.getItem("maxmarks");
+
+    if (score !== null && max !== null) {
+      // percentage calculate
+      let percent = ((score / max) * 100).toFixed(2);
+
+      // pass/fail condition
+      let statusMsg = percent >= 50 
+        ? "✅ Congratulations! You Passed 🎉" 
+        : "❌ Sorry, You Failed. Keep Practicing!";
+
+      // DOM me values show karo
+      document.getElementById("score").innerText = `Your Score: ${score}/${max}`;
+      document.getElementById("percentage").innerText = `Percentage: ${percent}%`;
+      document.getElementById("status").innerText = statusMsg;
+    } else {
+      document.getElementById("score").innerText = "No result found!";
+    }
+
+    // restart button → wapas quiz page
+    function restartQuiz() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
